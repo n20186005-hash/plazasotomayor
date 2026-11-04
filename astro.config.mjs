@@ -9,7 +9,7 @@ export default defineConfig({
   site: configuredSite,
   output: 'server',
   adapter: cloudflare({ configPath: './wrangler.jsonc' }),
-  integrations: [sitemap({ filter: (url) => !new URL(url).pathname.startsWith('/404') && !new URL(url).pathname.startsWith('/en/404') })],
+  integrations: [sitemap({ filter: (url) => !/^\/(?:en\/|pt\/)?404(?:\/|$)/.test(new URL(url).pathname) })],
   vite: {
     plugins: [tailwindcss()]
   }

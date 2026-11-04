@@ -1,14 +1,61 @@
 ---
 import { place } from '../data/place';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
 const { lang = 'es' } = Astro.props;
-const en = lang === 'en';
-const titlesEn = ['Historic panorama of Plaza Sotomayor in Valparaíso', 'Monumento a los Héroes de Iquique in Plaza Sotomayor', 'Former Intendencia building facing Plaza Sotomayor', 'Muelle Prat and boats in Valparaíso harbour'];
+
+const titles: Record<Lang, string[]> = {
+  es: place.photos.map((photo) => photo.alt),
+  en: [
+    'Historic panorama of Plaza Sotomayor in Valparaíso',
+    'Monumento a los Héroes de Iquique in Plaza Sotomayor',
+    'Former Intendencia building facing Plaza Sotomayor',
+    'Muelle Prat and boats in Valparaíso harbour'
+  ],
+  pt: [
+    'Panorama histórico da Plaza Sotomayor em Valparaíso',
+    'Monumento aos Heróis de Iquique na Plaza Sotomayor',
+    'Antigo edifício da Intendência em frente à Plaza Sotomayor',
+    'Muelle Prat e embarcações no porto de Valparaíso'
+  ]
+};
 const dates = ['2022-04-16', '2007-01-03', '2012-09-23', '2021-10-23'];
+const locations = [
+  'Plaza Sotomayor, Valparaíso, Chile',
+  'Plaza Sotomayor, Valparaíso, Chile',
+  'Plaza Sotomayor, Valparaíso, Chile',
+  'Muelle Prat, Valparaíso, Chile'
+];
+
+const copyAll: Record<Lang, { title: string; note: string; denoise: string; location: string }> = {
+  es: {
+    title: 'Fotografías y licencias',
+    note: 'Fotografías históricas; no muestran el estado actual de las obras. Presentadas a distintos tamaños y recortadas en algunos encuadres.',
+    denoise: 'reducción de ruido: Taxiarchos228',
+    location: 'Lugar'
+  },
+  en: {
+    title: 'Photographs and licences',
+    note: 'Historical photographs; they do not show current construction conditions. Displayed at different sizes and cropped in some frames.',
+    denoise: 'denoising: Taxiarchos228',
+    location: 'Location'
+  },
+  pt: {
+    title: 'Fotografias e licenças',
+    note: 'Fotografias históricas; não mostram o estado atual das obras. Apresentadas em tamanhos diferentes e recortadas em alguns enquadramentos.',
+    denoise: 'redução de ruído: Taxiarchos228',
+    location: 'Local'
+  }
+};
+const copy = copyAll[lang];
 ---
 <section class="mx-auto max-w-7xl px-5 py-10 text-sm leading-7">
-  <h2 class="text-xl font-bold">{en ? 'Photographs and licences' : 'Fotografías y licencias'}</h2>
-  <p>{en ? 'Historical photographs; they do not show current construction conditions. Displayed at different sizes and cropped in some frames.' : 'Fotografías históricas; no muestran el estado actual de las obras. Presentadas a distintos tamaños y recortadas en algunos encuadres.'}</p>
+  <h2 class="text-xl font-bold">{copy.title}</h2>
+  <p>{copy.note}</p>
   <ul class="mt-4 grid gap-3">
-    {place.photos.map((photo, i) => <li><a class="underline" href={photo.source}>{en ? titlesEn[i] : photo.alt}</a> — {photo.author}{i === 1 && <>, <a class="underline" href="https://delso.photo/">delso.photo</a>; {en ? 'denoising: Taxiarchos228' : 'reducción de ruido: Taxiarchos228'}</>} · {dates[i]} · <a class="underline" href={'https://creativecommons.org/licenses/by-sa/' + (photo.license.includes('4.0') ? '4.0' : '3.0') + '/'}>{photo.license}</a></li>)}
+    {place.photos.map((photo, i) => <li><a class="underline" href={photo.source}>{titles[lang][i]}</a> — {photo.author}{i === 1 && <>, <a class="underline" href="https://delso.photo/">delso.photo</a>; {copy.denoise}</>} · {copy.location}: {locations[i]} · {dates[i]} · <a class="underline" href={'https://creativecommons.org/licenses/by-sa/' + (photo.license.includes('4.0') ? '4.0' : '3.0') + '/'}>{photo.license}</a></li>)}
   </ul>
 </section>

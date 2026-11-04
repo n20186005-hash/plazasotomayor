@@ -67,7 +67,7 @@ export const faqEn = [
   },
   {
     question: 'What other plazas or nearby plazas are there in Valparaíso?',
-    answer: 'Valparaíso has several heritage plazas. Besides Plaza Sotomayor on the plan of Barrio Puerto, Plaza de la Victoria, Plaza Aníbal Pinto and Plaza O´Higgins are separate places elsewhere in the city. This guide focuses on Sotomayor and its waterfront.'
+    answer: 'Valparaíso has several heritage plazas. Besides Plaza Sotomayor on the plan of Barrio Puerto, Plaza de la Victoria, Plaza Aníbal Pinto and Plaza O’Higgins are separate places elsewhere in the city. This guide focuses on Sotomayor and its waterfront.'
   },
   {
     question: 'Where is Calle Sotomayor and what is around it?',

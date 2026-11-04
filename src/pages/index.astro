@@ -6,16 +6,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SourcesSection from '../components/SourcesSection.astro';
+import RelatedGuides from '../components/RelatedGuides.astro';
 import { buildAlternates } from '../i18n';
 import { breadcrumb, faq, place } from '../data/place';
+import { pathFor } from '../data/topics';
 
-const title = 'Plaza Sotomayor, Valparaíso: guía de visita, historia y cómo llegar';
-const description = 'Guía de Plaza Sotomayor en Valparaíso, Chile: su historia, el Monumento a los Héroes de Iquique, cómo llegar, mapa y ubicación, qué hacer cerca (Muelle Prat, Ascensor El Peral) y consejos prácticos para tu visita.';
+const title = 'Plaza Sotomayor en Valparaíso | Historia, Cómo Llegar y Qué Ver';
+const description = 'Descubre la Plaza Sotomayor de Valparaíso: historia, Monumento a los Héroes de Iquique, ubicación, cómo llegar y lugares cercanos para recorrer a pie.';
 const siteUrl = Astro.site ? new URL('/', Astro.site).toString() : undefined;
-const alternates = siteUrl ? buildAlternates(siteUrl, { 'es-cl': '/', en: '/en/' }) : undefined;
+const alternates = siteUrl ? buildAlternates(siteUrl, { es: '/', en: '/en/', pt: '/pt/' }) : undefined;
 const heroImageUrl = Astro.site ? new URL(place.heroImage, Astro.site).toString() : undefined;
 const attractionId = siteUrl ? `${siteUrl}#attraction` : undefined;
 const webSiteId = siteUrl ? `${siteUrl}#website` : undefined;
+
+/** Accesos clave de la primera pantalla: cómo llegar, historia, monumento y alrededores. */
+const quickLinks = [
+  { href: pathFor('como-llegar', 'es'), label: 'Cómo llegar' },
+  { href: pathFor('historia', 'es'), label: 'Historia' },
+  { href: pathFor('monumento-heroes-iquique', 'es'), label: 'Monumento' },
+  { href: pathFor('lugares-cercanos', 'es'), label: 'Lugares cercanos' }
+];
 
 const attractionSchema = {
   '@context': 'https://schema.org',
@@ -131,6 +141,7 @@ const structuredData = [
         <a href="#visita" class="hidden rounded-full bg-white/90 px-4 py-2.5 text-sm font-bold text-[#0d2a3a] backdrop-blur hover:bg-white sm:inline-flex">Planifica</a>
         <a href="#mapa" class="rounded-full bg-[#a94c35] px-4 py-2.5 text-sm font-bold text-white shadow-lg hover:bg-[#923f2d]">Ver mapa</a>
         <a href="/en/" class="hidden rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-bold text-white backdrop-blur hover:bg-white/20 sm:inline-flex">English</a>
+        <a href="/pt/" class="hidden rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-bold text-white backdrop-blur hover:bg-white/20 lg:inline-flex">Português</a>
       </nav>
     </div>
   </header>
@@ -151,7 +162,7 @@ const structuredData = [
           <p class="port-label mb-4 text-[#dfc9a5]">Entre el monumento y el mar</p>
           <h1 class="serif-display max-w-4xl text-5xl font-black tracking-[-.04em] sm:text-7xl lg:text-[6.6rem] lg:leading-[.88]">
             Plaza Sotomayor
-            <span class="mt-3 block text-2xl font-semibold tracking-normal text-[#dfc9a5] sm:text-3xl">Valparaíso, Chile</span>
+            <span class="mt-3 block text-2xl font-semibold tracking-normal text-[#dfc9a5] sm:text-3xl">de Valparaíso</span>
           </h1>
           <p class="mt-7 max-w-2xl text-lg leading-8 text-white/82 sm:text-xl">Bienvenido a <strong class="font-extrabold text-white">Plaza Sotomayor</strong>, reconocida internacionalmente como la plaza central de <strong class="font-extrabold text-white">Valparaíso</strong>, Región de Valparaíso, Chile. Es el principal punto de encuentro para quienes visitan la ciudad y su puerto.</p>
           <p class="mt-4 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">El gran salón cívico de Valparaíso: una plaza abierta hacia el puerto, marcada por el Monumento a los Héroes de Iquique y la fachada azul de la antigua Intendencia.</p>
@@ -159,6 +170,15 @@ const structuredData = [
             <a href="#visita" class="rounded-full bg-[#f4f0e8] px-6 py-3.5 font-extrabold text-[#0d2a3a] transition hover:-translate-y-0.5">Preparar la visita</a>
             <a href={place.mapsUrl} target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/35 bg-white/10 px-6 py-3.5 font-extrabold text-white backdrop-blur transition hover:bg-white/20">Abrir en Google Maps ↗</a>
           </div>
+          <p class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
+            <span class="inline-flex items-center gap-2"><span class="port-label text-[#dfc9a5]">Dirección</span> {place.address}</span>
+            <span class="inline-flex items-center gap-2 lg:hidden"><span class="port-label text-[#dfc9a5]">Coordenadas</span> {place.latitude}, {place.longitude}</span>
+          </p>
+          <nav aria-label="Accesos principales" class="mt-6 flex flex-wrap gap-2.5 text-sm">
+            {quickLinks.map((link) => link.href ? (
+              <a href={link.href} class="rounded-full border border-white/30 bg-white/10 px-3.5 py-2 font-bold text-white backdrop-blur transition hover:bg-white/20">{link.label}</a>
+            ) : null)}
+          </nav>
         </div>
       </div>
       <div class="absolute bottom-7 right-5 hidden text-right text-xs text-white/70 lg:block lg:right-8">
@@ -395,6 +415,8 @@ const structuredData = [
         ))}
       </div>
     </section>
+
+    <RelatedGuides lang="es" />
 
     <SourcesSection />
   </main>

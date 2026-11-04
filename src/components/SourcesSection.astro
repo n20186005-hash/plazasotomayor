@@ -1,30 +1,110 @@
 ---
 import { imageRightsNotice, place, sources } from '../data/place';
+import type { Lang } from '../i18n';
 
 interface Props {
-  lang?: 'es' | 'en';
+  lang?: Lang;
+  /** Compact, article-sized variant used at the end of the topic pages. */
+  compact?: boolean;
 }
-const { lang = 'es' } = Astro.props;
+const { lang = 'es', compact = false } = Astro.props;
 
-const copy = lang === 'en'
-  ? {
-      kicker: '09 · Sources & credits',
-      title: 'Orientation sources and attribution.',
-      intro: 'This guide cross-checks information with heritage, tourism and institutional sources. Commercial details, fares and opening hours may change, so confirm them before your visit.',
-      nap: 'Place and location',
-      official: 'For official information and regional updates, visit the official Chile tourism portal / Valparaíso Region.',
-      rights: 'Image rights.'
-    }
-  : {
-      kicker: '09 · Fuentes y créditos',
-      title: 'Fuentes de orientación y atribución.',
-      intro: 'Esta guía contrasta la información con fuentes patrimoniales, turísticas e institucionales. Los datos comerciales, tarifas y horarios de operación pueden cambiar y conviene confirmarlos antes de la visita.',
-      nap: 'Lugar y ubicación',
-      official: 'el portal oficial de turismo de Chile / Región de Valparaíso',
-      rights: 'Derechos de imagen.'
-    };
+const copyAll: Record<Lang, { kicker: string; title: string; intro: string; nap: string; officialPrefix: string; official: string; rights: string }> = {
+  es: {
+    kicker: '09 · Fuentes y créditos',
+    title: 'Fuentes de orientación y atribución.',
+    intro: 'Esta guía contrasta la información con fuentes patrimoniales, turísticas e institucionales. Los datos comerciales, tarifas y horarios de operación pueden cambiar y conviene confirmarlos antes de la visita.',
+    nap: 'Lugar y ubicación',
+    officialPrefix: 'Información turística oficial: ',
+    official: 'el portal oficial de turismo de Chile / Región de Valparaíso',
+    rights: 'Derechos de imagen.'
+  },
+  en: {
+    kicker: '09 · Sources & credits',
+    title: 'Orientation sources and attribution.',
+    intro: 'This guide cross-checks information with heritage, tourism and institutional sources. Commercial details, fares and opening hours may change, so confirm them before your visit.',
+    nap: 'Place and location',
+    officialPrefix: 'Official tourism information: ',
+    official: 'the official Chile tourism portal / Valparaíso Region',
+    rights: 'Image rights.'
+  },
+  pt: {
+    kicker: '09 · Fontes e créditos',
+    title: 'Fontes de orientação e atribuição.',
+    intro: 'Este guia cruza as informações com fontes patrimoniais, turísticas e institucionais. Dados comerciais, tarifas e horários de funcionamento podem mudar e convém confirmá-los antes da visita.',
+    nap: 'Local e endereço',
+    officialPrefix: 'Informação turística oficial: ',
+    official: 'o portal oficial de turismo do Chile / Região de Valparaíso',
+    rights: 'Direitos de imagem.'
+  }
+};
+const copy = copyAll[lang];
+
+const compactAll: Record<Lang, { kicker: string; title: string; intro: string; reviewed: string }> = {
+  es: {
+    kicker: 'Fuentes',
+    title: 'Fuentes y referencias',
+    intro: 'Esta guía contrasta los datos con fuentes patrimoniales, turísticas e institucionales. Los datos comerciales, las tarifas y los horarios pueden cambiar: confírmalos antes de la visita.',
+    reviewed: 'Contenido revisado el 29 de octubre de 2026.'
+  },
+  en: {
+    kicker: 'Sources',
+    title: 'Sources and references',
+    intro: 'This guide cross-checks its information with heritage, tourism and institutional sources. Commercial details, fares and opening hours may change: confirm them before your visit.',
+    reviewed: 'Content checked on 29 October 2026.'
+  },
+  pt: {
+    kicker: 'Fontes',
+    title: 'Fontes e referências',
+    intro: 'Este guia cruza as informações com fontes patrimoniais, turísticas e institucionais. Dados comerciais, tarifas e horários podem mudar: confirme-os antes da visita.',
+    reviewed: 'Conteúdo verificado em 29 de outubro de 2026.'
+  }
+};
+const compactCopy = compactAll[lang];
+
+function sourceNote(href: string): string {
+  const esMunicipal = 'Anuncio de 19 de octubre de 2026; consulta revisada el 29 de octubre de 2026. Lee el aviso de visita fechado arriba.';
+  const esMaps = 'Ficha de ubicación y valoración de terceros, consultada el 29 de octubre de 2026.';
+  const esCommons = 'Origen y licencia de la imagen; los créditos individuales figuran abajo.';
+  const esGeneric = 'Fuente patrimonial o de información al visitante. Confirma aparte las condiciones de operación vigentes.';
+  const enMunicipal = 'Municipal construction announcement of 19 October 2026; checked 29 October 2026. Read the dated visit update above.';
+  const enMaps = 'Third-party location and rating snapshot, checked 29 October 2026.';
+  const enCommons = 'Image source and licence; individual photo credits are provided below.';
+  const enGeneric = 'Heritage or visitor-information source. Check current operating conditions separately.';
+  const ptMunicipal = 'Anúncio municipal de 19 de outubro de 2026; verificado em 29 de outubro de 2026. Leia o aviso de visita datado acima.';
+  const ptMaps = 'Ficha de localização e avaliação de terceiros, verificada em 29 de outubro de 2026.';
+  const ptCommons = 'Origem e licença da imagem; os créditos individuais estão abaixo.';
+  const ptGeneric = 'Fonte patrimonial ou de informação ao visitante. Confirme à parte as condições de funcionamento atuais.';
+  const isMunicipal = href.includes('municipalidad');
+  const isMaps = href.includes('Maps') || href.includes('maps.app');
+  const isCommons = href.includes('commons');
+  if (isMunicipal) return lang === 'en' ? enMunicipal : lang === 'pt' ? ptMunicipal : esMunicipal;
+  if (isMaps) return lang === 'en' ? enMaps : lang === 'pt' ? ptMaps : esMaps;
+  if (isCommons) return lang === 'en' ? enCommons : lang === 'pt' ? ptCommons : esCommons;
+  return lang === 'en' ? enGeneric : lang === 'pt' ? ptGeneric : esGeneric;
+}
 ---
 
+{compact ? (
+  <section id="fuentes" class="mt-12 scroll-mt-24 rounded-[1.6rem] border border-[#0d2a3a]/12 bg-[#f7f4ed] p-6">
+    <p class="port-label text-[10px] text-[#1f6d79]">{compactCopy.kicker}</p>
+    <h2 class="serif-display mt-2 text-2xl font-bold text-[#0d2a3a] sm:text-3xl">{compactCopy.title}</h2>
+    <p class="mt-3 text-sm leading-6 text-slate-600">{compactCopy.intro}</p>
+    <ul class="mt-5 grid gap-2 text-sm">
+      {sources.map((source) => (
+        <li class="leading-6">
+          <a
+            href={source.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-bold text-[#a94c35] underline decoration-[#a94c35]/40 underline-offset-2"
+          >{source.label} ↗</a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-5 text-xs leading-5 text-slate-500">{compactCopy.reviewed}</p>
+  </section>
+) : (
 <section id="fuentes" class="border-y border-[#0d2a3a]/10 bg-[#f7f4ed] py-16 lg:py-20">
   <div class="mx-auto max-w-7xl px-5 lg:px-8">
     <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
@@ -43,7 +123,7 @@ const copy = lang === 'en'
 
           </address>
           <p class="mt-4 text-xs leading-5 text-slate-500">
-            {lang === 'en' ? 'Official tourism information: ' : 'Información turística oficial: '}
+            {copy.officialPrefix}
             <a href={place.govtTourismUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-[#a94c35] underline decoration-[#a94c35]/40 underline-offset-2">{copy.official}</a>.
           </p>
         </div>
@@ -59,7 +139,7 @@ const copy = lang === 'en'
                 class="block rounded-2xl border border-[#0d2a3a]/10 bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#a94c35]/40"
               >
                 <span class="font-extrabold text-[#0d2a3a]">{source.label} ↗</span>
-                <span class="mt-1 block text-sm leading-6 text-slate-600">{lang === 'en' ? (source.href.includes('municipalidad') ? 'Municipal construction announcement of 19 October 2026; checked 29 October 2026. Read the dated visit update above.' : source.href.includes('Maps') || source.href.includes('maps.app') ? 'Third-party location and rating snapshot, checked 29 October 2026.' : source.href.includes('commons') ? 'Image source and licence; individual photo credits are provided below.' : 'Heritage or visitor-information source. Check current operating conditions separately.') : source.note}</span>
+                <span class="mt-1 block text-sm leading-6 text-slate-600">{lang === 'es' ? source.note : sourceNote(source.href)}</span>
               </a>
             </li>
           ))}
@@ -71,3 +151,4 @@ const copy = lang === 'en'
     </div>
   </div>
 </section>
+)}

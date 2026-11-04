@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import CookieBanner from '../components/CookieBanner.astro';
+import { langMeta, type Lang } from '../i18n';
 
 interface Props {
   title: string;
@@ -10,7 +11,7 @@ interface Props {
   ogImageAlt?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
-  lang?: 'es' | 'en';
+  lang?: Lang;
   noindex?: boolean;
   hreflangAlternates?: { hreflang: string; href: string }[];
 }
@@ -28,19 +29,66 @@ const {
   noindex = false
 } = Astro.props;
 
-const htmlLang = lang === 'en' ? 'en' : 'es-CL';
-const ogLocale = lang === 'en' ? 'en_US' : 'es_CL';
+const htmlLang = langMeta[lang].htmlLang;
+const ogLocale = langMeta[lang].ogLocale;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 const absoluteOgImage = Astro.site ? new URL(ogImage, Astro.site).toString() : undefined;
 
 const defaultAlternates = canonical
   ? [
-      { hreflang: 'es-cl', href: canonical },
+      { hreflang: langMeta[lang].hreflang, href: canonical },
       { hreflang: 'x-default', href: canonical }
     ]
   : [];
 const alternates = hreflangAlternates && hreflangAlternates.length ? hreflangAlternates : defaultAlternates;
+
+/**
+ * A single Organization node describes who publishes every page of this site.
+ * The guide is independent, so the description states explicitly that it is not
+ * the official site of the square or of the public bodies involved.
+ */
+const organizationAll: Record<Lang, { name: string; description: string }> = {
+  es: {
+    name: 'Guía independiente de Plaza Sotomayor',
+    description:
+      'Guía de viaje independiente sobre Plaza Sotomayor, en Valparaíso (Chile). No es el sitio oficial de la plaza, de la Municipalidad de Valparaíso ni de la Armada de Chile.'
+  },
+  en: {
+    name: 'Independent guide to Plaza Sotomayor',
+    description:
+      'An independent travel guide to Plaza Sotomayor in Valparaíso, Chile. It is not the official website of the square, the Municipality of Valparaíso or the Chilean Navy.'
+  },
+  pt: {
+    name: 'Guia independente da Plaza Sotomayor',
+    description:
+      'Um guia de viagem independente sobre a Plaza Sotomayor, em Valparaíso (Chile). Não é o site oficial da praça, da Prefeitura de Valparaíso nem da Armada do Chile.'
+  }
+};
+
+const organizationSchema = Astro.site
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': `${Astro.site.origin}/#organization`,
+      name: organizationAll[lang].name,
+      url: `${Astro.site.origin}/`,
+      description: organizationAll[lang].description,
+      logo: `${Astro.site.origin}/images/logo.svg`,
+      knowsAbout: [
+        'Plaza Sotomayor',
+        'Valparaíso',
+        'Monumento a los Héroes de Iquique',
+        'Barrio Puerto',
+        'Muelle Prat'
+      ]
+    }
+  : undefined;
+
+const structuredDataList = [
+  ...(organizationSchema ? [organizationSchema] : []),
+  ...(Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : [])
+];
 ---
 <!doctype html>
 <html lang={htmlLang}>
@@ -81,7 +129,9 @@ const alternates = hreflangAlternates && hreflangAlternates.length ? hreflangAlt
     <link rel="icon" href="/icons/favicon-32x32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/icons/favicon-16x16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
-    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>}
+    {structuredDataList.length > 0 && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredDataList)}></script>
+    )}
   </head>
   <body id="top">
     <slot />

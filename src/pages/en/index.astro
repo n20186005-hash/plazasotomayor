@@ -6,17 +6,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SourcesSection from '../../components/SourcesSection.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
 import { buildAlternates } from '../../i18n';
 import { breadcrumb, place } from '../../data/place';
 import { faqEn, nearbyEn } from '../../data/place.en';
+import { pathFor } from '../../data/topics';
 
-const title = 'Plaza Sotomayor, Valparaíso: visitor guide, history & how to get there';
-const description = 'Guide to Plaza Sotomayor in Valparaíso, Chile: its history, the Monumento a los Héroes de Iquique, how to get there, map and location, what to do nearby (Muelle Prat, Ascensor El Peral) and practical tips for your visit.';
+const title = 'Plaza Sotomayor in Valparaíso | History, Getting There and What to See';
+const description = 'Discover Plaza Sotomayor in Valparaíso: history, the Monumento a los Héroes de Iquique, location, how to get there and nearby places to explore on foot.';
 const siteUrl = Astro.site ? new URL('/', Astro.site).toString() : undefined;
 const heroImageUrl = Astro.site ? new URL(place.heroImage, Astro.site).toString() : undefined;
 const attractionId = siteUrl ? `${siteUrl}#attraction` : undefined;
 const webSiteId = siteUrl ? `${siteUrl}#website` : undefined;
-const alternates = siteUrl ? buildAlternates(siteUrl, { 'es-cl': '/', en: '/en/' }) : undefined;
+const alternates = siteUrl ? buildAlternates(siteUrl, { es: '/', en: '/en/', pt: '/pt/' }) : undefined;
+
+/** First-screen key entries: getting there, history, monument and surroundings. */
+const quickLinks = [
+  { href: pathFor('como-llegar', 'en'), label: 'Getting there' },
+  { href: pathFor('historia', 'en'), label: 'History' },
+  { href: pathFor('monumento-heroes-iquique', 'en'), label: 'Monument' },
+  { href: pathFor('lugares-cercanos', 'en'), label: 'Nearby places' }
+];
 
 const attractionSchema = {
   '@context': 'https://schema.org',
@@ -133,6 +143,7 @@ const structuredData = [
         <a href="#visita" class="hidden rounded-full bg-white/90 px-4 py-2.5 text-sm font-bold text-[#0d2a3a] backdrop-blur hover:bg-white sm:inline-flex">Plan</a>
         <a href="#mapa" class="rounded-full bg-[#a94c35] px-4 py-2.5 text-sm font-bold text-white shadow-lg hover:bg-[#923f2d]">View map</a>
         <a href="/" class="hidden rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-bold text-white backdrop-blur hover:bg-white/20 sm:inline-flex">Español</a>
+        <a href="/pt/" class="hidden rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-bold text-white backdrop-blur hover:bg-white/20 lg:inline-flex">Português</a>
       </nav>
     </div>
   </header>
@@ -153,7 +164,7 @@ const structuredData = [
           <p class="port-label mb-4 text-[#dfc9a5]">Between the monument and the sea</p>
           <h1 class="serif-display max-w-4xl text-5xl font-black tracking-[-.04em] sm:text-7xl lg:text-[6.6rem] lg:leading-[.88]">
             Plaza Sotomayor
-            <span class="mt-3 block text-2xl font-semibold tracking-normal text-[#dfc9a5] sm:text-3xl">Valparaíso, Chile</span>
+            <span class="mt-3 block text-2xl font-semibold tracking-normal text-[#dfc9a5] sm:text-3xl">in Valparaíso</span>
           </h1>
           <p class="mt-7 max-w-2xl text-lg leading-8 text-white/82 sm:text-xl">Welcome to <strong class="font-extrabold text-white">Plaza Sotomayor</strong>, internationally recognized as the central square of <strong class="font-extrabold text-white">Valparaíso</strong>, Región de Valparaíso, Chile. It is the main meeting point for those who visit the city and its port.</p>
           <p class="mt-4 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">The grand civic hall of Valparaíso: an open square facing the port, marked by the Monumento a los Héroes de Iquique and the blue façade of the former Intendencia.</p>
@@ -161,6 +172,15 @@ const structuredData = [
             <a href="#visita" class="rounded-full bg-[#f4f0e8] px-6 py-3.5 font-extrabold text-[#0d2a3a] transition hover:-translate-y-0.5">Plan your visit</a>
             <a href={place.mapsUrl} target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/35 bg-white/10 px-6 py-3.5 font-extrabold text-white backdrop-blur transition hover:bg-white/20">Open in Google Maps ↗</a>
           </div>
+          <p class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
+            <span class="inline-flex items-center gap-2"><span class="port-label text-[#dfc9a5]">Address</span> {place.address}</span>
+            <span class="inline-flex items-center gap-2 lg:hidden"><span class="port-label text-[#dfc9a5]">Coordinates</span> {place.latitude}, {place.longitude}</span>
+          </p>
+          <nav aria-label="Key sections" class="mt-6 flex flex-wrap gap-2.5 text-sm">
+            {quickLinks.map((link) => link.href ? (
+              <a href={link.href} class="rounded-full border border-white/30 bg-white/10 px-3.5 py-2 font-bold text-white backdrop-blur transition hover:bg-white/20">{link.label}</a>
+            ) : null)}
+          </nav>
         </div>
       </div>
       <div class="absolute bottom-7 right-5 hidden text-right text-xs text-white/70 lg:block lg:right-8">
@@ -397,6 +417,8 @@ const structuredData = [
         ))}
       </div>
     </section>
+
+    <RelatedGuides lang="en" />
 
     <SourcesSection lang="en" />
   </main>

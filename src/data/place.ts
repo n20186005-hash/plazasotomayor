@@ -132,7 +132,7 @@ export const faq = [
   },
   {
     question: '¿Cuáles son otras plazas o plazas cercanas en Valparaíso?',
-    answer: 'Valparaíso tiene varias plazas patrimoniales. Además de Plaza Sotomayor en el plan del Barrio Puerto, destacan la Plaza de la Victoria, la Plaza Aníbal Pinto y la Plaza O´Higgins en otros sectores de la ciudad. Cada una corresponde a un lugar distinto; esta guía se centra en Sotomayor y su frente portuario.'
+    answer: 'Valparaíso tiene varias plazas patrimoniales. Además de Plaza Sotomayor en el plan del Barrio Puerto, destacan la Plaza de la Victoria, la Plaza Aníbal Pinto y la Plaza O’Higgins en otros sectores de la ciudad. Cada una corresponde a un lugar distinto; esta guía se centra en Sotomayor y su frente portuario.'
   },
   {
     question: '¿Dónde queda Calle Sotomayor y qué hay cerca?',

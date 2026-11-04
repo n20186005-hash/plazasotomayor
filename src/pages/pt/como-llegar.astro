@@ -1,0 +1,151 @@
+---
+import VisitNotice from '../../components/VisitNotice.astro';
+import PhotoCredits from '../../components/PhotoCredits.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SubpageNav from '../../components/SubpageNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SourcesSection from '../../components/SourcesSection.astro';
+import { buildAlternates } from '../../i18n';
+import { place } from '../../data/place';
+
+const siteUrl = Astro.site ? new URL('/', Astro.site).toString() : undefined;
+const alternates = siteUrl ? buildAlternates(siteUrl, { es: '/como-llegar/', en: '/en/getting-there/', pt: '/pt/como-llegar/' }) : undefined;
+const attractionId = siteUrl ? `${siteUrl}#attraction` : undefined;
+
+const title = 'Como chegar à Plaza Sotomayor, Valparaíso: transporte e localização';
+const description = 'Como chegar à Plaza Sotomayor em Valparaíso: metrô e trem (Estación Puerto), ônibus e trólebus, trajeto desde Santiago pela Ruta 68, estacionamento e dicas para se locomover a partir do terminal de ônibus.';
+
+const faq = [
+  {
+    question: 'Como chegar à Plaza Sotomayor em transporte público?',
+    answer: 'A Estación Puerto fica no setor imediatamente ao lado da praça e é uma das chegadas mais diretas. Também circulam ônibus urbanos e trólebus pelo plano de Valparaíso.'
+  },
+  {
+    question: 'Quão longe fica a Plaza Sotomayor do terminal de ônibus?',
+    answer: 'Do terminal de ônibus de Valparaíso, o trajeto de táxi ou carro particular costuma levar entre 10 e 15 minutos, conforme o trânsito; você também pode combinar transporte urbano ou caminhar pelo plano.'
+  },
+  {
+    question: 'Dá para ir à Plaza Sotomayor desde Santiago?',
+    answer: 'Sim. Valparaíso fica a cerca de 120 km pela Ruta 68; ônibus intermunicipais, transfer e carro particular são as opções habituais. Da estação de ônibus ou do centro, o plano do porto fica a poucos minutos.'
+  },
+  {
+    question: 'Há estação de metrô ou trem perto da Plaza Sotomayor?',
+    answer: 'Sim. A Estación Puerto fica no entorno imediato da praça e faz parte do sistema de trem de subúrbio Valparaíso–Limache, conhecido localmente como Metro Valparaíso ou Merval. É uma das chegadas mais diretas para circular pelo plano.'
+  },
+  {
+    question: 'Como descer dos morros até o nível da praça?',
+    answer: 'Dos morros Alegre e Concepción você pode usar ascensores como o Ascensor El Peral ou o Ascensor Concepción e continuar a pé pelo Barrio Puerto até a Plaza Sotomayor. Confira o funcionamento atual de cada ascensor; não há garantia de serviço nem de um trajeto sem escadas.'
+  }
+];
+
+const attractionSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['TouristAttraction', 'LandmarksOrHistoricalBuildings'],
+  ...(attractionId ? { '@id': attractionId } : {}),
+  name: place.fullName,
+  url: siteUrl,
+  ...(siteUrl ? { image: [new URL(place.heroImage, siteUrl).toString()] } : {})
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer }
+  }))
+};
+
+const breadcrumbSchema = siteUrl
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Plaza Sotomayor', item: siteUrl },
+        { '@type': 'ListItem', position: 2, name: 'Como chegar', item: `${siteUrl}pt/como-llegar/` }
+      ]
+    }
+  : undefined;
+
+const structuredData = [attractionSchema, faqSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
+---
+
+<BaseLayout lang="pt" title={title} description={description} structuredData={structuredData} hreflangAlternates={alternates}>
+  <SubpageNav lang="pt" paths={{ es: '/como-llegar/', en: '/en/getting-there/', pt: '/pt/como-llegar/' }} />
+  <main>
+    <section class="relative overflow-hidden bg-[#0d2a3a] text-white">
+      <div class="absolute inset-0">
+        <img src={place.photos[3].src} alt={'Muelle Prat e embarcações no porto de Valparaíso'} class="h-full w-full object-cover opacity-50" fetchpriority="high" />
+        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,24,34,.92)_0%,rgba(8,31,43,.7)_60%,rgba(8,31,43,.35)_100%)]"></div>
+      </div>
+      <div class="relative mx-auto max-w-7xl px-5 pb-16 pt-20 lg:px-8 lg:pb-24 lg:pt-28">
+        <nav aria-label="Navegação estrutural" class="mb-5">
+          <ol class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
+            <li><a href="/pt/" class="transition hover:text-[#dfc9a5]">Plaza Sotomayor</a></li>
+            <li aria-hidden="true" class="text-white/35">›</li>
+            <li aria-current="page" class="text-[#dfc9a5]">Como chegar à Plaza Sotomayor</li>
+          </ol>
+        </nav>
+        <p class="port-label mb-4 text-[#dfc9a5]">Localização e acesso</p>
+        <h1 class="serif-display max-w-4xl text-4xl font-black leading-[.95] sm:text-6xl">Como chegar à Plaza Sotomayor</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-white/80">A praça fica no plano de Valparaíso, em frente ao Muelle Prat. Aqui estão as opções para chegar em transporte público, de carro ou desde Santiago.</p>
+      </div>
+    </section>
+    <VisitNotice lang="pt" />
+
+    <article class="mx-auto max-w-3xl px-5 py-16 lg:px-8 lg:py-24">
+      <section class="scroll-mt-24">
+        <h2 class="serif-display text-3xl font-bold text-[#0d2a3a] sm:text-4xl">Em transporte público</h2>
+        <p class="mt-5 leading-8 text-slate-700">A <strong class="text-[#0d2a3a]">Estación Puerto</strong> fica no setor imediatamente ao lado da praça e é uma das chegadas mais diretas para circular pelo plano de Valparaíso. Diversos ônibus urbanos e o <strong class="text-[#0d2a3a]">trólebus</strong> percorrem o eixo do Barrio Puerto; o trólebus, além disso, faz parte da paisagem histórica do transporte da cidade.</p>
+      </section>
+
+      <section class="mt-12 scroll-mt-24">
+        <h2 class="serif-display text-3xl font-bold text-[#0d2a3a] sm:text-4xl">Desde Santiago</h2>
+        <p class="mt-5 leading-8 text-slate-700">Valparaíso fica a cerca de <strong class="text-[#0d2a3a]">120 km</strong> pela <strong class="text-[#0d2a3a]">Ruta 68</strong>. Ônibus intermunicipais, serviços de transfer e carro particular são as opções habituais. Da estação de ônibus ou do centro, o plano do porto fica a poucos minutos.</p>
+        <p class="mt-4 leading-8 text-slate-700">A Chile Travel estima aproximadamente 10–15 minutos de táxi ou carro particular do terminal de ônibus de Valparaíso até a praça, conforme o trânsito.</p>
+      </section>
+
+      <section class="mt-12 scroll-mt-24">
+        <h2 class="serif-display text-3xl font-bold text-[#0d2a3a] sm:text-4xl">De carro e estacionamento</h2>
+        <p class="mt-5 leading-8 text-slate-700">Não foi verificado um estacionamento específico, nem seu preço ou vagas. Confira diretamente e revise os acessos por obras antes de dirigir.</p>
+        <p class="mt-4 leading-8 text-slate-700">Se o seu roteiro inclui morros, ascensores e mirantes, deixar o carro e seguir a pé costuma simplificar o trajeto. Valparaíso tem ladeiras íngremes: calçado confortável faz uma diferença real.</p>
+      </section>
+
+      <section class="mt-12 scroll-mt-24">
+        <h2 class="serif-display text-3xl font-bold text-[#0d2a3a] sm:text-4xl">Mapa e localização</h2>
+        <p class="mt-5 leading-8 text-slate-700"><strong class="text-[#0d2a3a]">{place.address}</strong>.</p>
+        <div class="mt-6 overflow-hidden rounded-[1.8rem] border-8 border-[#f7f4ed] bg-[#f7f4ed] shadow-xl shadow-[#0d2a3a]/10">
+          <iframe src={place.embedUrl} title="Mapa da Plaza Sotomayor em Valparaíso" class="h-[420px] w-full border-0 lg:h-[480px]" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="mt-4 text-sm leading-6 text-slate-600">Para trajetos, abra{' '}
+          <a href={place.mapsUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-[#0d2a3a] underline decoration-[#a94c35] decoration-2 underline-offset-4">Plaza Sotomayor no Google Maps ↗</a>.
+        </p>
+      </section>
+
+      <section class="mt-12 scroll-mt-24" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="serif-display text-3xl font-bold text-[#0d2a3a] sm:text-4xl">Perguntas frequentes</h2>
+        <div class="mt-8 divide-y divide-[#0d2a3a]/15 border-y border-[#0d2a3a]/15">
+          {faq.map((item) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-5 rounded-lg py-2 text-lg font-extrabold text-[#0d2a3a]">
+                {item.question}
+                <span class="text-2xl font-light text-[#a94c35] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="max-w-3xl pb-3 pr-10 pt-2 leading-7 text-slate-700">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <SourcesSection lang="pt" compact />
+
+      <nav aria-label="Páginas relacionadas" class="mt-12 flex flex-wrap gap-3 text-sm">
+        <a href="/pt/" class="rounded-full bg-[#0d2a3a] px-4 py-2.5 font-bold text-white hover:bg-[#123347]">← Guia principal da Plaza Sotomayor</a>
+        <a href="/pt/historia/" class="rounded-full border border-[#0d2a3a]/15 bg-white px-4 py-2.5 font-bold text-[#0d2a3a] hover:border-[#a94c35]/40">História →</a>
+      </nav>
+    </article>
+  </main>
+  <PhotoCredits lang="pt" />
+  <SiteFooter lang="pt" />
+</BaseLayout>

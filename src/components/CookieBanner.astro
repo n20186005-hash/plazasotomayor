@@ -1,23 +1,38 @@
 ---
+import type { Lang } from '../i18n';
+
 interface Props {
-  lang?: 'es' | 'en';
+  lang?: Lang;
 }
 const { lang = 'es' } = Astro.props;
-const copy = lang === 'en'
-  ? {
-      label: 'Cookie preferences',
-      title: 'Optional analytics',
-      text: 'GA4 is off until you accept on this page. You can withdraw from Analytics. The choice lasts only on this page; navigation or reload asks again.',
-      reject: 'Reject',
-      accept: 'Accept'
-    }
-  : {
-      label: 'Preferencias de cookies',
-      title: 'Analítica opcional',
-      text: 'GA4 permanece apagado hasta aceptar en esta página. Puedes retirarlo desde Analítica. La elección solo dura en esta página; al navegar o recargar se vuelve a preguntar.',
-      reject: 'Rechazar',
-      accept: 'Aceptar'
-    };
+
+const copyAll: Record<Lang, { label: string; title: string; text: string; reject: string; accept: string; open: string }> = {
+  es: {
+    label: 'Preferencias de cookies',
+    title: 'Analítica opcional',
+    text: 'GA4 permanece apagado hasta aceptar en esta página. Puedes retirarlo desde Analítica. La elección solo dura en esta página; al navegar o recargar se vuelve a preguntar.',
+    reject: 'Rechazar',
+    accept: 'Aceptar',
+    open: 'Analítica'
+  },
+  en: {
+    label: 'Cookie preferences',
+    title: 'Optional analytics',
+    text: 'GA4 is off until you accept on this page. You can withdraw from Analytics. The choice lasts only on this page; navigation or reload asks again.',
+    reject: 'Reject',
+    accept: 'Accept',
+    open: 'Analytics'
+  },
+  pt: {
+    label: 'Preferências de cookies',
+    title: 'Análise opcional',
+    text: 'O GA4 fica desativado até você aceitar nesta página. Você pode retirar o consentimento em Análise. A escolha vale apenas nesta página; ao navegar ou recarregar, a pergunta reaparece.',
+    reject: 'Recusar',
+    accept: 'Aceitar',
+    open: 'Análise'
+  }
+};
+const copy = copyAll[lang];
 ---
 
 <aside data-cookie-banner class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-2xl border border-white/15 bg-[#0d2a3a] p-5 text-white shadow-2xl" role="dialog" aria-label={copy.label}>
@@ -33,4 +48,4 @@ const copy = lang === 'en'
   </div>
 </aside>
 
-<button data-cookie-open type="button" class="fixed bottom-3 left-3 z-40 rounded-full bg-[#0d2a3a] px-4 py-2 text-sm text-white shadow" hidden>{lang === 'en' ? 'Analytics' : 'Analítica'}</button>
+<button data-cookie-open type="button" class="fixed bottom-3 left-3 z-40 rounded-full bg-[#0d2a3a] px-4 py-2 text-sm text-white shadow" hidden>{copy.open}</button>

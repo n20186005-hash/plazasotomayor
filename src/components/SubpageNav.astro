@@ -1,12 +1,16 @@
 ---
+import { buildLangLinks, langMeta, type Lang } from '../i18n';
+
 interface Props {
-  lang?: 'es' | 'en';
-  altHref: string;
+  lang?: Lang;
+  /** Paths of this same page in each language, used for the language switcher. */
+  paths?: Partial<Record<Lang, string>>;
 }
-const { lang = 'es', altHref } = Astro.props;
-const homeHref = lang === 'en' ? '/en/' : '/';
-const homeLabel = lang === 'en' ? 'Home' : 'Inicio';
-const altLabel = lang === 'en' ? 'Español' : 'English';
+const { lang = 'es', paths = {} } = Astro.props;
+const homeHref = langMeta[lang].home;
+const homeLabel = lang === 'en' ? 'Home' : lang === 'pt' ? 'Início' : 'Inicio';
+const switchLinks = buildLangLinks(paths).filter((link) => link.lang !== lang);
+const navLabel = lang === 'en' ? 'Language' : lang === 'pt' ? 'Idioma' : 'Idioma';
 ---
 
 <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0d2a3a]/95 backdrop-blur">
@@ -18,9 +22,11 @@ const altLabel = lang === 'en' ? 'Español' : 'English';
         <span class="port-label mt-1 block text-[9px] text-[#dfc9a5]">Valparaíso · Chile</span>
       </span>
     </a>
-    <nav aria-label={lang === 'en' ? 'Language' : 'Idioma'} class="flex items-center gap-2">
+    <nav aria-label={navLabel} class="flex items-center gap-2">
       <a href={homeHref} class="rounded-full bg-white/90 px-4 py-2 text-sm font-bold text-[#0d2a3a] hover:bg-white">{homeLabel}</a>
-      <a href={altHref} class="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-bold text-white hover:bg-white/20">{altLabel}</a>
+      {switchLinks.map((link) => (
+        <a href={link.href} class="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-bold text-white hover:bg-white/20">{link.label}</a>
+      ))}
     </nav>
   </div>
 </header>

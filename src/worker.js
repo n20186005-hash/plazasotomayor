@@ -11,8 +11,8 @@ export async function route(request, env, context, delegate = server) {
   if ((request.method === 'GET' || head) && ['/index','/index.html'].includes(url.pathname)) {
     url.pathname = '/'; return new Response(null,{status:308,headers:{Location:url.href}});
   }
-  const errorAlias = /^\/(?:en\/)?404(?:\/|\.html)?$/.test(url.pathname);
-  const errorPath = url.pathname.startsWith('/en/') ? '/en/404' : '/404';
+  const errorAlias = /^\/(?:en\/|pt\/)?404(?:\/|\.html)?$/.test(url.pathname);
+  const errorPath = url.pathname.startsWith('/en/') ? '/en/404' : url.pathname.startsWith('/pt/') ? '/pt/404' : '/404';
   const effective = errorAlias ? new Request(new URL(errorPath,url),{method:'GET'}) : request;
   let response = await delegate.fetch(effective, env, context);
   if (errorAlias || response.status === 404) {
