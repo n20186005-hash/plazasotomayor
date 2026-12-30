@@ -10,7 +10,7 @@ const { lang = 'es' } = Astro.props;
 const copyAll: Record<Lang, {
   tagline: string;
   blurb: string;
-  privacy: { summary: string; text: string };
+  privacy: { summary: string; text: string; viator: string; policy: string };
   cookies: { summary: string; text: string };
   terms: { summary: string; text: string };
   linksTitle: string;
@@ -24,7 +24,10 @@ const copyAll: Record<Lang, {
   es: {
     tagline: 'Valparaíso · Región de Valparaíso · Chile',
     blurb: 'Guía independiente, dedicada a la información turística y la divulgación patrimonial de Valparaíso.',
-    privacy: { summary: 'Privacidad', text: 'Este sitio no solicita cuentas ni datos personales. Google Analytics 4 se carga únicamente si aceptas cookies analíticas.' },
+    privacy: { summary: 'Privacidad', text: 'Este sitio no solicita cuentas ni datos personales. Google Analytics 4 se carga únicamente si aceptas cookies analíticas.',
+      viator: 'Podemos recibir una comisión si reservas mediante los enlaces externos identificados de Viator. Cuando haces clic, Viator puede, según su política de privacidad, procesar tu dirección IP y datos del dispositivo y usar cookies para atribuir la reserva al enlace. La reserva y el pago se realizan en Viator.',
+      policy: 'Política de privacidad de Viator'
+    },
     cookies: { summary: 'Cookies', text: 'La elección analítica solo se aplica a esta página. Analítica permite cambiarla o retirarla; navegar o recargar inicia con denegación. Google Maps conecta con Google por separado y el alojamiento puede incorporar medición independiente de Cloudflare.' },
     terms: { summary: 'Términos', text: 'Esta guía tiene una finalidad de información turística y divulgación patrimonial. La información es orientativa. Confirma precios, horarios, accesos y condiciones operativas con cada proveedor o autoridad correspondiente.' },
     linksTitle: 'Enlaces oficiales y patrimoniales',
@@ -38,9 +41,12 @@ const copyAll: Record<Lang, {
   en: {
     tagline: 'Valparaíso · Valparaíso Region · Chile',
     blurb: 'An independent guide for tourism information and heritage education about Valparaíso.',
-    privacy: { summary: 'Privacy', text: 'This site does not request accounts or personal data. Google Analytics 4 loads only if you accept analytics cookies.' },
+    privacy: { summary: 'Privacy', text: 'This site does not request accounts or personal data. Google Analytics 4 loads only if you accept analytics cookies.',
+      viator: 'We may earn a commission if you book through marked external links to Viator. When you click, Viator may process your IP address and device information and use cookies to attribute the booking to the link under its privacy policy. You book and pay on Viator.',
+      policy: 'Viator privacy policy'
+    },
     cookies: { summary: 'Cookies', text: 'The analytics choice applies only to this page. Use Analytics to change or withdraw it; navigation and reload start with denial. Google Maps connects to Google separately, and the host may inject independent Cloudflare performance measurement.' },
-    terms: { summary: 'Terms', text: 'This guide provides tourism information and heritage education without a profit-making purpose. Information is orientative. Confirm prices, hours, access and operating conditions with each provider or authority.' },
+    terms: { summary: 'Terms', text: 'This guide provides tourism information and heritage education. Information is orientative. Confirm prices, hours, access and operating conditions with each provider or authority.' },
     linksTitle: 'Official & heritage links',
     maps: 'Google Maps · Plaza Sotomayor',
     tourism: 'Chile Travel · Valparaíso tourism',
@@ -52,7 +58,10 @@ const copyAll: Record<Lang, {
   pt: {
     tagline: 'Valparaíso · Região de Valparaíso · Chile',
     blurb: 'Guia independente, dedicado à informação turística e à divulgação patrimonial de Valparaíso.',
-    privacy: { summary: 'Privacidade', text: 'Este site não solicita contas nem dados pessoais. O Google Analytics 4 só é carregado se você aceitar cookies de análise.' },
+    privacy: { summary: 'Privacidade', text: 'Este site não solicita contas nem dados pessoais. O Google Analytics 4 só é carregado se você aceitar cookies de análise.',
+      viator: 'Podemos receber uma comissão se você reservar pelos links externos identificados da Viator. Quando você clica, a Viator pode, conforme sua política de privacidade, tratar seu endereço IP e dados do dispositivo e usar cookies para atribuir a reserva ao link. A reserva e o pagamento são feitos na Viator.',
+      policy: 'Política de privacidade da Viator'
+    },
     cookies: { summary: 'Cookies', text: 'A escolha de análise vale apenas nesta página. Em Análise você pode alterá-la ou retirá-la; navegar ou recarregar começa com a recusa. O Google Maps se conecta ao Google separadamente e a hospedagem pode incluir medição independente da Cloudflare.' },
     terms: { summary: 'Termos', text: 'Este guia tem finalidade de informação turística e divulgação patrimonial. As informações são orientativas. Confirme preços, horários, acessos e condições de funcionamento com cada prestador ou autoridade.' },
     linksTitle: 'Links oficiais e patrimoniais',
@@ -86,6 +95,10 @@ const copy = copyAll[lang];
         <details id="privacidad">
           <summary class="cursor-pointer font-bold text-white">{copy.privacy.summary}</summary>
           <p class="mt-3 leading-6">{copy.privacy.text}</p>
+          <p class="mt-3 leading-6">
+            {copy.privacy.viator}{' '}
+            <a class="underline underline-offset-2 hover:text-white" href="https://www.viator.com/support/privacyPolicy">{copy.privacy.policy}</a>
+          </p>
         </details>
         <details id="cookies">
           <summary class="cursor-pointer font-bold text-white">{copy.cookies.summary}</summary>
