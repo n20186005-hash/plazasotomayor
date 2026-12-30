@@ -1,7 +1,89 @@
+import { travelMap } from './travelMap';
 import type { TopicContent } from './topics';
 
 /** Conteúdo em português (pt-BR) das páginas temáticas da Plaza Sotomayor. Espelha topics.es.ts 1:1. */
 export const topicsPt: Record<string, TopicContent> = {
+  'travel-map': travelMap('pt', {
+    "h1": "Mapa de Valparaíso a partir da Plaza Sotomayor",
+    "title": "Valparaíso em 5 roteiros | Mapa da Plaza Sotomayor e arredores",
+    "description": "Escolha entre arte, bosque, trem à beira-mar, passeio em família e vinhedos. Compare tempos, deslocamentos e reservas a partir da Plaza Sotomayor.",
+    "lead": "Sobrou uma hora antes do almoço ou a manhã inteira? Brinque de caça ao tesouro até o cais, suba o morro para ver pintura chilena ou siga de trem pela baía. Reserve saídas separadas para o bosque e os vinhedos.",
+    "answer": "Escolha uma linha. As estimativas incluem esperas e a volta à praça. Siga os desvios sinalizados em caso de obras. Os pontos do jardim e da vinícola indicam a ordem da visita. O desenho não está em escala.",
+    "themes": [
+      "Patrimônio",
+      "Bosque",
+      "Litoral",
+      "Família",
+      "Vinhedos"
+    ],
+    "routes": [
+      [
+        "1 · Arte no Cerro Alegre · 2–3 h",
+        "Para ver o porto do alto e depois procurá-lo nas pinturas. Confira o horário do museu antes de subir. Se o funicular parar, pegue um táxi até o passeio.",
+        "Manhã · Caminhe 5–10 min da praça pela Plaza Justicia. Reserve 10–20 min para a fila e a subida paga. Leve trocado.",
+        "Meio da manhã · Caminhe 2 min da estação superior. Passe 15–25 min identificando os cais no mirante gratuito.",
+        "Antes do almoço · Caminhe 1–3 min pelo passeio. Reserve 45–60 min para as salas com ingresso. Confira horário e tarifa ou admire a fachada e desça pelo El Peral."
+      ],
+      [
+        "2 · Trilha do Jardim Botânico de Viña del Mar · 4–5 h",
+        "Para caminhar na sombra. Confira a abertura e o preço do jardim antes de chamar o carro. O ingresso cobre a caminhada. Combine a volta na portaria.",
+        "Cedo · Calcule 35–60 min de carro até Camino El Olivar 305 e 10–15 min para entrar e achar a letra F no mapa.",
+        "Manhã · Siga as marcas da trilha pelo bosque por 25–40 min. Descanse 10 min entre as palmeiras.",
+        "Antes do meio-dia · Caminhe mais 5–10 min. Observe os reflexos na água por 20–30 min. São 1,19 km desde a portaria. Volte pela mesma trilha em 30–45 min e reserve uma hora para o carro."
+      ],
+      [
+        "3 · Do cais à enseada de pesca · 2–3 h",
+        "Para observar o trabalho à beira-mar. Siga por terra sem reservar lancha. Confira o funcionamento do trem e a forma de pagamento antes de sair.",
+        "Manhã · Caminhe 5–10 min da praça. Observe as lanchas por 15–20 min na área pública gratuita.",
+        "Meio da manhã · Caminhe 5–10 min até a estação. Reserve 10–20 min para achar a plataforma sentido Limache e pagar a passagem.",
+        "Antes do almoço · Calcule 20–35 min entre espera, trem até Portales e caminhada à enseada. Passe 35–50 min na orla pública gratuita, longe da descarga. Reserve 45 min para voltar de trem e a pé."
+      ],
+      [
+        "4 · Três descobertas com crianças · 60–90 min",
+        "Para pernas pequenas, sem escadarias de morro. Os três pontos ao ar livre são gratuitos e dispensam reserva. Se houver tapumes, brinquem da calçada.",
+        "Cedo · Caminhem 2–5 min pela praça até o prédio. Procurem pares de janelas por 10 min do lado de fora.",
+        "Manhã · Usem a travessia sinalizada em 3–8 min. Passem 10–15 min procurando Prat pelo lado de fora.",
+        "Antes do almoço · Caminhem 5–10 min rumo ao mar. Contem as cores das lanchas atrás da proteção por 15–20 min. Voltem à praça em 5–10 min."
+      ],
+      [
+        "5 · Campo de Casablanca na Casas del Bosque · 3–4 h",
+        "Para adultos interessados na paisagem agrícola. Reserve o Mirador Premium e leve veículo com motorista que não beba. O guia distribui o tempo entre as três paradas do passeio pago de cerca de 60 min.",
+        "Manhã · Reserve 45–65 min de carro pela Ruta 68 e chegue 15 min antes. Calcule 15 min a pé entre as fileiras de videiras com o guia.",
+        "No mesmo horário reservado · Caminhe uns 5 min com o grupo e observe as barricas por cerca de 10 min.",
+        "Fim da visita · Calcule 5–10 min no seu veículo por estrada de terra e uns 20 min para a vista e a degustação. Volte à praça de carro em 45–65 min."
+      ]
+    ],
+    "tips": [
+      "Antes de sair",
+      "No verão caminhe cedo e leve água. No inverno com chuva, prefira as salas do museu e evite degraus molhados. Garanta a vaga na vinícola antes de contratar o transporte.",
+      "Confira as regras de passaporte e visto para sua nacionalidade. Salve seguro, passagens e mapa offline. Leve cartão, pesos chilenos para pequenas despesas, adaptador C/L e dados móveis. Pergunte se a conta inclui gorjeta sugerida.",
+      "Guarde o celular ao atravessar e respeite as áreas restritas do porto. Polícia 133 · Emergências marítimas 137."
+    ],
+    "faq": [
+      {
+        "q": "Uma hora basta na praça?",
+        "a": "Sim. Reduza cada brincadeira a dez minutos e pule o cais se houver desvios."
+      },
+      {
+        "q": "Dá para ir sem carro?",
+        "a": "Sim nos roteiros 1, 3 e 4. Combine a volta do jardim. A visita Mirador exige veículo dentro da propriedade."
+      },
+      {
+        "q": "E se as lanchas não saírem?",
+        "a": "Siga pelo litoral de trem. Comece na Estación Puerto se o cais fechar."
+      },
+      {
+        "q": "Vale fazer jardim e vinícola juntos?",
+        "a": "Dedique uma manhã a cada passeio. A volta da lagoa pode fazer você perder a reserva em Casablanca."
+      }
+    ],
+    "labels": [
+      "Mapa esquemático",
+      "Transporte público",
+      "Com crianças",
+      "Segurança"
+    ]
+  }),
   // ── A · Localização e como chegar ─────────────────────────────────────────
   ubicacion: {
     key: 'ubicacion',

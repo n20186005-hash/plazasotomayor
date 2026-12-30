@@ -1,7 +1,89 @@
+import { travelMap } from './travelMap';
 import type { TopicContent } from './topics';
 
 /** English content for the Plaza Sotomayor topic pages. Mirrors topics.es.ts 1:1. */
 export const topicsEn: Record<string, TopicContent> = {
+  'travel-map': travelMap('en', {
+    "h1": "Valparaíso route map from Plaza Sotomayor",
+    "title": "Valparaíso travel map | 5 routes from Plaza Sotomayor",
+    "description": "Choose a hill walk, forest trail, coastal train, family harbour stroll or vineyard tour. Compare travel times and bookings from Plaza Sotomayor.",
+    "lead": "An hour before lunch or a whole morning free? Follow a family treasure hunt to the pier, head uphill for Chilean paintings or take the train along the bay. Save the woodland and vineyards for separate outings.",
+    "answer": "Pick one line. Estimates include waiting time and the return to the square. Follow posted diversions around works. The garden and winery dots show visit order. The sketch is not to scale.",
+    "themes": [
+      "Heritage",
+      "Forest",
+      "Coast",
+      "Family",
+      "Vineyard"
+    ],
+    "routes": [
+      [
+        "1 · Art on Cerro Alegre · 2–3 h",
+        "For a harbour view you can look for again in a painting. Check museum hours before going up. If the funicular stops running, take a taxi to the promenade.",
+        "Morning · Walk 5–10 min from the square via Plaza Justicia. Allow 10–20 min to queue and ride up. Bring small change for the fare.",
+        "Midmorning · Walk 2 min from the upper station. Spend 15–25 min tracing the piers from the free public lookout.",
+        "Before lunch · Walk 1–3 min along the promenade. Give the ticketed galleries 45–60 min. Check opening times and prices or admire the façade and ride El Peral down."
+      ],
+      [
+        "2 · Viña del Mar botanical garden trail · 4–5 h",
+        "For a shaded walk. Check garden access and admission before booking a car. One garden ticket covers the walk. Arrange pickup at the gate.",
+        "Early morning · Allow 35–60 min by car to Camino El Olivar 305 and 10–15 min to enter and find F on the garden map.",
+        "Morning · Follow the woodland footpath markers for 25–40 min. Pause under the palms for 10 min.",
+        "Before noon · Walk another 5–10 min. Spend 20–30 min watching reflections on the water. The gate is 1.19 km away. Retrace the path in 30–45 min and allow an hour for the drive back."
+      ],
+      [
+        "3 · From pier to fishing cove · 2–3 h",
+        "For a look at two sides of a working waterfront. Stay on land and skip the boat booking. Check rail service and payment options before leaving.",
+        "Morning · Walk 5–10 min from the square. Watch launches for 15–20 min from the free public area.",
+        "Midmorning · Walk 5–10 min to the station. Allow 10–20 min to find the Limache platform and pay your fare.",
+        "Before lunch · Budget 20–35 min to wait, ride to Portales and walk to the cove. Spend 35–50 min on the free public waterfront clear of unloading crews. Allow 45 min back by rail and on foot."
+      ],
+      [
+        "4 · Three things for children to spot · 60–90 min",
+        "For little legs, with no hillside stairs. All three outdoor stops are free without booking. Play from the pavement if barriers are up.",
+        "Early morning · Walk 2–5 min across the square towards the building. Spend 10 min matching pairs of windows from outside.",
+        "Morning · Take the marked crossing in 3–8 min. Spend 10–15 min looking for Prat from the perimeter.",
+        "Before lunch · Walk 5–10 min towards the sea. Count boat colours from behind the barrier for 15–20 min. Walk 5–10 min back to the square."
+      ],
+      [
+        "5 · Casablanca countryside at Casas del Bosque · 3–4 h",
+        "For adults curious about farming in the valley. Book the Mirador Premium tour and bring a vehicle with a sober driver. The guide sets the pace for all three stops on this paid tour of about 60 min.",
+        "Morning · Allow 45–65 min by car via Route 68 and arrive 15 min early. Expect about 15 min walking between vine rows with your guide.",
+        "During the same slot · Walk about 5 min with the group and spend around 10 min looking at the barrels.",
+        "End of tour · Allow 5–10 min in your vehicle on a dirt road and about 20 min for the view and tasting. Drive back to the square in 45–65 min."
+      ]
+    ],
+    "tips": [
+      "Before you go",
+      "In summer walk early and bring water. On wet winter days try the galleries and avoid slick steps. Secure the winery time slot before paying for transport.",
+      "Check passport and visa rules for your nationality. Save insurance details, tickets and maps offline. Bring a card, small Chilean peso notes, a C/L adapter and mobile data. Ask whether the bill includes a suggested tip.",
+      "Pocket your phone at crossings and respect port restrictions. Police 133 · Maritime emergencies 137."
+    ],
+    "faq": [
+      {
+        "q": "Is an hour enough at the square?",
+        "a": "Yes. Spend ten minutes on each family game and skip the pier if detours slow you down."
+      },
+      {
+        "q": "Can I go without a car?",
+        "a": "Yes for routes 1, 3 and 4. Arrange a return transfer for the garden. The Mirador tour requires a vehicle on the estate."
+      },
+      {
+        "q": "What if boats stop sailing?",
+        "a": "Follow the coast by train. Start at Estación Puerto if the pier closes."
+      },
+      {
+        "q": "Can I combine the garden and vineyard?",
+        "a": "Give each its own morning. Walking back from the lagoon could cost you your Casablanca booking."
+      }
+    ],
+    "labels": [
+      "Schematic map",
+      "Public transport",
+      "With children",
+      "Safety"
+    ]
+  }),
   // ── A · Location & getting there ─────────────────────────────────────────
   ubicacion: {
     key: 'ubicacion',

@@ -83,6 +83,7 @@ export const topicRoutes: TopicRoute[] = [
   { key: 'lugares-cercanos', group: 'C', paths: { es: '/lugares-cercanos/', en: '/en/nearby-places/', pt: '/pt/lugares-proximos/' } },
 
   // D · Itinerarios y recorridos
+  { key: 'travel-map', group: 'D', paths: { es: '/mapa-de-rutas/', en: '/en/travel-map/', pt: '/pt/mapa-de-roteiros/' } },
   { key: 'ruta-a-pie', group: 'D', paths: { es: '/ruta-a-pie/', en: '/en/walking-route/', pt: '/pt/roteiro-a-pe/' } },
   { key: 'itinerario-1-hora', group: 'D', paths: { es: '/itinerario-1-hora/', en: '/en/one-hour-itinerary/', pt: '/pt/roteiro-1-hora/' } },
   { key: 'itinerario-medio-dia', group: 'D', paths: { es: '/itinerario-medio-dia/', en: '/en/half-day-itinerary/', pt: '/pt/roteiro-meio-dia/' } },

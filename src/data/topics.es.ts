@@ -1,3 +1,4 @@
+import { travelMap } from './travelMap';
 import type { TopicContent } from './topics';
 
 /**
@@ -9,6 +10,87 @@ import type { TopicContent } from './topics';
  * horarios no verificados se presentan como orientación y se pide confirmarlos.
  */
 export const topicsEs: Record<string, TopicContent> = {
+  'travel-map': travelMap('es', {
+    "h1": "Mapa de Valparaíso desde Plaza Sotomayor",
+    "title": "Valparaíso en 5 rutas | Mapa desde Plaza Sotomayor",
+    "description": "Elige entre cerros, bosque, costa, puerto en familia y viñedos. Compara tiempos, traslados y reservas desde Plaza Sotomayor.",
+    "lead": "¿Te queda una hora antes de almorzar o tienes toda la mañana? Sigue los pasos de una familia hasta el muelle, sube a ver pintura chilena o toma el tren junto al mar. El bosque y las viñas merecen salidas aparte.",
+    "answer": "Elige una línea. Los tiempos estimados incluyen el regreso a la plaza y un margen para esperas. Sigue los desvíos señalizados si hay obras. Los puntos del jardín y de la viña muestran el orden de visita, sin escala.",
+    "themes": [
+      "Patrimonio",
+      "Bosque",
+      "Costa",
+      "En familia",
+      "Viña"
+    ],
+    "routes": [
+      [
+        "1 · Arte en Cerro Alegre · 2–3 h",
+        "Para mirar el puerto desde arriba y luego buscarlo en los cuadros. Consulta el museo antes de subir. Si el ascensor se detiene, pide un taxi hasta el paseo.",
+        "Mañana · Camina 5–10 min desde la plaza por Plaza Justicia. Reserva 10–20 min para la fila y la subida de pago. Lleva sencillo.",
+        "Media mañana · A 2 min a pie de la estación superior. Dedica 15–25 min a localizar los muelles desde la baranda de acceso libre.",
+        "Antes de almorzar · A 1–3 min a pie por el paseo. Deja 45–60 min para las salas con entrada. Confirma horario y tarifa o quédate con la fachada y baja por El Peral."
+      ],
+      [
+        "2 · Sendero del Jardín Botánico de Viña del Mar · 4–5 h",
+        "Para caminar a la sombra. Confirma la apertura y la tarifa del jardín antes de pedir el auto. Una entrada cubre este paseo a pie. Acuerda la recogida en portería.",
+        "Temprano · Calcula 35–60 min en auto hasta Camino El Olivar 305 y 10–15 min para entrar y buscar la F del plano.",
+        "Mañana · Sigue las marcas del sendero peatonal entre árboles durante 25–40 min. Descansa 10 min entre las palmeras.",
+        "Antes del mediodía · Camina 5–10 min más. Observa los reflejos durante 20–30 min. Son 1,19 km desde portería. Vuelve por el mismo camino en 30–45 min y deja hasta una hora para el auto."
+      ],
+      [
+        "3 · Del embarcadero a la caleta · 2–3 h",
+        "Para ver cómo cambia el trabajo junto al agua. Hazlo por tierra sin reservar lancha. Comprueba el servicio de tren y la forma de pago antes de salir.",
+        "Por la mañana · Camina 5–10 min desde la plaza. Mira las lanchas desde el sector público gratuito durante 15–20 min.",
+        "Media mañana · En 5–10 min a pie llegarás a la estación. Dedica 10–20 min a ubicar la vía hacia Limache y pagar el viaje.",
+        "Antes de comer · Calcula 20–35 min con espera, tren hasta Portales y caminata a la caleta. Pasa 35–50 min en el borde público sin entrada, lejos de la descarga. Reserva 45 min para volver en tren y a pie."
+      ],
+      [
+        "4 · Tres búsquedas con niños · 60–90 min",
+        "Para piernas pequeñas, sin escaleras de cerro. Los tres exteriores son gratuitos y no requieren reserva. Si hay vallas, juega desde la vereda.",
+        "Primera hora · Desde la plaza camina 2–5 min hacia el edificio. Busquen ventanas gemelas durante 10 min sin entrar.",
+        "Mañana · Crucen por el paso habilitado en 3–8 min. Dediquen 10–15 min a buscar a Prat desde el perímetro.",
+        "Antes del almuerzo · Caminen 5–10 min hacia el mar. Cuenten los colores de las lanchas durante 15–20 min detrás de la barrera. Vuelvan a la plaza en 5–10 min."
+      ],
+      [
+        "5 · Campo de Casablanca en Casas del Bosque · 3–4 h",
+        "Para adultos interesados en el paisaje agrícola. Reserva el Mirador Premium con un vehículo y conductor que no beba. Las tres paradas son parte de una visita pagada de unos 60 min. El guía distribuye el tiempo.",
+        "Mañana · Deja 45–65 min en auto por la Ruta 68 y llega 15 min antes. Calcula 15 min a pie entre hileras con el guía.",
+        "En el mismo turno · Camina unos 5 min con el grupo y dedica unos 10 min a observar las barricas.",
+        "Al final del turno · Prevé 5–10 min en tu vehículo por tierra y unos 20 min para la vista y la cata. Vuelve a la plaza por carretera en 45–65 min."
+      ]
+    ],
+    "tips": [
+      "Antes de salir",
+      "En verano adelanta la caminata y lleva agua. En invierno con lluvia prioriza las salas del museo y evita las escaleras mojadas. Confirma el cupo de la viña antes de contratar el traslado.",
+      "Revisa los requisitos de pasaporte y visa para tu nacionalidad. Guarda seguro, billetes y mapa sin conexión. Lleva tarjeta y pesos chilenos para gastos pequeños, adaptador C/L y datos móviles. Pregunta si la cuenta incluye propina sugerida.",
+      "Guarda el teléfono al cruzar y respeta las zonas portuarias restringidas. Carabineros 133 · Emergencias marítimas 137."
+    ],
+    "faq": [
+      {
+        "q": "¿Alcanza una hora en la plaza?",
+        "a": "Sí, recorta el juego a diez minutos por parada y omite el muelle si hay desvíos."
+      },
+      {
+        "q": "¿Puedo ir sin auto?",
+        "a": "Sí para las rutas 1, 3 y 4. Para el jardín acuerda un traslado de vuelta. La visita Mirador requiere vehículo dentro del predio."
+      },
+      {
+        "q": "¿Y si no salen lanchas?",
+        "a": "Puedes seguir la costa en tren. Si el muelle está cerrado, empieza en Estación Puerto."
+      },
+      {
+        "q": "¿Conviene juntar jardín y viña?",
+        "a": "Dedícales mañanas distintas. La vuelta desde la laguna puede hacerte perder la hora reservada en Casablanca."
+      }
+    ],
+    "labels": [
+      "Mapa esquemático",
+      "Transporte público",
+      "Con niños",
+      "Seguridad"
+    ]
+  }),
   // ── A · Ubicación y cómo llegar ───────────────────────────────────────────
   ubicacion: {
     key: 'ubicacion',
